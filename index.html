@@ -255,6 +255,8 @@ h1 { letter-spacing: -2.5px; }
 
 .about-grid p.eyebrow { color: var(--violet); }
 .collage figure.c9 { grid-column: 1 / -1 !important; }
+@media (min-width: 701px) { .collage figure.c1 { grid-column: span 2 !important; grid-row: span 2 !important; } }
+@media (max-width: 700px) { .collage figure.c8 { grid-column: 1 / -1 !important; } .collage figure.c8 img { object-position: 50% 15%; } }
 .collage figure.c9 img { object-position: 30% 42%; }
 .about-pair { position: relative; }
 .about-inset { position: absolute; left: -18px; bottom: -26px; width: 42%; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; border: 5px solid #FAF9F6; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
@@ -440,7 +442,7 @@ h1 { letter-spacing: -2.5px; }
       <div class="container story-grid">
         <div class="collage">
           <figure class="c1 reveal"><img src="images/photo-03.jpg" alt="Paola in Chicamocha, Colombia"><figcaption>Home</figcaption></figure>
-          <figure class="c2 reveal"><img src="images/photo-02.jpg" alt="Paola giving a talk with data on screen" style="object-position:20% center"><figcaption>Speaking</figcaption></figure>
+          
           <figure class="c3 reveal"><img src="images/photo-05.jpg" alt="Paola volunteering with The Couch"><figcaption>Volunteering</figcaption></figure>
           <figure class="c4 reveal"><img src="images/photo-06.jpg" alt="Paola at an AI community event"><figcaption>AI community</figcaption></figure>
           <figure class="c5 reveal"><img src="images/photo-07.jpg" alt="Paola in her dance costume"><figcaption>My passion</figcaption></figure>
