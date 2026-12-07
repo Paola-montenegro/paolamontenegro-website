@@ -7,8 +7,256 @@
   <meta name="description" content="I help entrepreneurs and small businesses get the most out of AI, step by step. AI consultant and speaker.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>/* ===== Brand colours ===== */
+:root {
+  --black: #0E0E10;
+  --white: #FFFFFF;
+  --soft: #F7F7F5;
+  --grey: #555555;
+  --line: #E4E4E4;
+  --violet: #6D28D9;
+  --violet-dark: #5B21B6;
+  --yellow: #F5D547;
+  --radius: 10px;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.6;
+  font-size: 17px;
+}
+a { color: inherit; text-decoration: none; }
+.container { width: min(1120px, 90%); margin: 0 auto; }
+
+/* ===== Typography ===== */
+h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: -2px; font-weight: 700; margin-bottom: 22px; }
+h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -1.2px; font-weight: 700; margin-bottom: 28px; }
+h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+p { margin-bottom: 14px; }
+.lead { font-size: 19px; color: var(--grey); max-width: 560px; }
+.eyebrow { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--violet); font-weight: 500; margin-bottom: 12px; }
+.eyebrow-light { color: var(--yellow); }
+.violet { color: var(--violet); font-weight: 500; }
+mark { background: var(--yellow); color: var(--black); padding: 0 6px; }
+
+/* ===== Buttons ===== */
+.btn { display: inline-block; padding: 14px 24px; border-radius: 8px; font-weight: 500; font-size: 16px; transition: transform .15s, background .15s; border: none; cursor: pointer; font-family: inherit; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--violet); color: var(--white); }
+.btn-primary:hover { background: var(--violet-dark); }
+.btn-yellow { background: var(--yellow); color: var(--black); }
+.btn-outline { border: 1.5px solid var(--black); }
+.btn-sm { padding: 8px 16px; font-size: 14px; }
+.link-underline { border-bottom: 2px solid var(--yellow); font-weight: 500; }
+.actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 30px; }
+
+/* ===== Navigation ===== */
+.nav { position: sticky; top: 0; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); z-index: 10; }
+.nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+.logo { font-weight: 700; font-size: 18px; }
+.nav-links { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+
+/* ===== Sections ===== */
+.section { padding: 100px 0; }
+.section-soft { background: var(--soft); }
+.section-dark { background: var(--black); color: var(--white); }
+.section-dark .lead { color: #C9C9C9; }
+.section-yellow { background: var(--yellow); }
+.section-yellow .lead { color: var(--black); }
+
+/* ===== Hero ===== */
+.hero { padding: 90px 0 80px; }
+.hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: center; }
+
+/* ===== Photo placeholders ===== */
+.photo { background: var(--soft); border: 1.5px dashed #CFCFCF; border-radius: 16px; display: flex; align-items: center; justify-content: center; text-align: center; color: #999; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo-hero { aspect-ratio: 4 / 5; }
+.photo-speaking { aspect-ratio: 4 / 3; }
+.photo-about { aspect-ratio: 1 / 1; }
+
+/* ===== Proof bar ===== */
+.proof { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 34px 0; }
+.proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.proof strong { display: block; font-size: 24px; color: var(--violet); }
+.proof span { font-size: 14px; color: var(--grey); }
+.proof .count { font-size: inherit; color: inherit; }
+
+/* ===== Cards ===== */
+.cards { display: grid; gap: 20px; }
+.cards-3 { grid-template-columns: repeat(3, 1fr); }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+.card p { color: var(--grey); font-size: 16px; }
+.num { display: block; font-size: 30px; font-weight: 700; color: var(--violet); margin-bottom: 14px; }
+.case { border-top: 4px solid var(--violet); }
+.case b { color: var(--black); }
+.tag { display: inline-block; font-size: 12px; letter-spacing: .5px; background: var(--soft); padding: 4px 10px; border-radius: 20px; margin-bottom: 14px; color: var(--grey); }
+
+/* ===== Service ===== */
+.service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.checklist { list-style: none; }
+.checklist li { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 18px; }
+.checklist li:not(:last-child)::before { content: "✓"; color: var(--violet); font-weight: 700; margin-right: 12px; }
+.checklist li:last-child { border: none; padding-top: 28px; }
+
+/* ===== Speaking ===== */
+.speaking-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
+.talks { list-style: none; margin: 26px 0 34px; }
+.talks li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 18px; }
+.talks li::before { content: "→ "; color: var(--violet); font-weight: 700; }
+
+/* ===== About ===== */
+.about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; align-items: center; }
+.about-grid p { color: var(--grey); font-size: 18px; }
+.signature { font-weight: 700; color: var(--black) !important; margin-top: 22px; }
+
+/* ===== Free gift ===== */
+.gift { text-align: center; }
+.gift .lead { margin: 0 auto 30px; }
+.gift-form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.gift-form input { padding: 14px 18px; border: 1.5px solid var(--line); border-radius: 8px; font-size: 16px; font-family: inherit; min-width: 300px; }
+.gift-form input:focus { outline: 2px solid var(--violet); border-color: transparent; }
+
+/* ===== FAQ ===== */
+.faq { max-width: 780px; }
+details { border-bottom: 1px solid var(--line); padding: 22px 0; }
+summary { font-size: 19px; font-weight: 500; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+summary::after { content: "+"; color: var(--violet); font-size: 24px; line-height: 1; }
+details[open] summary::after { content: "–"; }
+details p { color: var(--grey); margin-top: 12px; }
+
+/* ===== Contact ===== */
+.contact { text-align: center; }
+.contact .lead { margin: 0 auto 34px; }
+
+/* ===== Footer ===== */
+.footer { background: var(--white); color: var(--grey); border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer a { margin-left: 22px; }
+.footer a:hover { color: var(--violet); }
+
+/* ===== Mobile ===== */
+@media (max-width: 820px) {
+  .hero-grid, .service-grid, .speaking-grid, .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .cards-3 { grid-template-columns: 1fr; }
+  .proof-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-links a:not(.btn) { display: none; }
+  .section { padding: 70px 0; }
+  .gift-form input { min-width: 0; width: 100%; }
+}
+
+/* ===== Dynamic touches ===== */
+.proof strong { font-size: 38px; letter-spacing: -1px; }
+.ticker { overflow: hidden; margin-top: 30px; border-top: 1px solid var(--line); padding-top: 18px; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.ticker-track { display: flex; gap: 56px; width: max-content; animation: scroll 30s linear infinite; }
+.ticker-track span { font-weight: 700; font-size: 18px; color: #B5B5B5; white-space: nowrap; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.card { transition: transform .25s, box-shadow .25s, border-color .25s, opacity .7s ease; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(109,40,217,.12); border-color: var(--violet); }
+.cards-2 { grid-template-columns: repeat(2, 1fr); }
+.solution h3 { font-size: 22px; }
+.solution .link-underline { display: inline-block; margin-top: 8px; }
+.nodalyst { margin-top: 26px; color: var(--grey); }
+.nodalyst a, .inline-link { color: var(--violet); font-weight: 500; }
+.values { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+.values span { border: 1.5px solid var(--black); border-radius: 30px; padding: 6px 16px; font-size: 14px; font-weight: 500; }
+@media (max-width: 820px) { .cards-2 { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } .reveal { opacity: 1; transform: none; } }
+
+/* ===== Curves: arch photos + hand-drawn marker ===== */
+.arch { border-radius: 999px 999px 18px 18px; border: 3px solid var(--violet); background: #F3EEFC; color: var(--violet-dark); }
+.photo-about.arch { aspect-ratio: 4 / 5; }
+.arch-soft { border-radius: 120px 18px 120px 18px; }
+.scribble, .underline { position: relative; display: inline-block; white-space: nowrap; }
+.scribble-svg { position: absolute; left: -8%; top: -18%; width: 116%; height: 136%; overflow: visible; pointer-events: none; }
+.scribble-svg path { fill: none; stroke: var(--yellow); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.4s .4s ease forwards; }
+.scribble-sm { padding: 0 6px; }
+.scribble-sm .scribble-svg { left: -10%; width: 120%; top: -35%; height: 170%; }
+.scribble-sm .scribble-svg path { stroke-width: 3; }
+.underline-svg { position: absolute; left: 0; bottom: -10px; width: 100%; height: 12px; overflow: visible; pointer-events: none; }
+.underline-svg path { fill: none; stroke: var(--violet); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw 1.2s .9s ease forwards; }
+.underline-dark .underline-svg path { stroke: var(--violet); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ===== Slim yellow CTA band ===== */
+.cta-band { background: var(--yellow); padding: 48px 0; }
+.cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+.cta-band h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 8px; }
+.cta-band p { margin: 0; color: var(--black); }
+@media (prefers-reduced-motion: reduce) { .scribble-svg path, .underline-svg path { animation: none; stroke-dashoffset: 0; } }
+
+/* ===== Icons in the audit checklist ===== */
+.checklist.icons li { display: flex; align-items: center; gap: 16px; }
+.checklist.icons li::before { content: none !important; }
+.ico { flex: 0 0 44px; height: 44px; border-radius: 12px; background: #F3EEFC; display: flex; align-items: center; justify-content: center; transition: transform .25s, background .25s; }
+.ico svg { width: 24px; height: 24px; fill: none; stroke: var(--violet); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.checklist.icons li:hover .ico { transform: rotate(-8deg) scale(1.08); background: var(--yellow); }
+.checklist .cta-li { display: block !important; }
+.small-note { font-size: 14px; color: var(--grey); margin-top: 14px; }
+
+/* ===== v7: tighter rhythm, stronger tags, justified About ===== */
+.section { padding: 72px 0; }
+.hero { padding: 64px 0 56px; }
+h2 { margin-bottom: 22px; }
+.tag-violet { background: var(--violet); color: var(--white); font-weight: 500; }
+.tag-yellow { background: var(--yellow); color: var(--black); font-weight: 500; }
+.solution mark, .card mark { padding: 0 4px; }
+.case .tag { background: #F3EEFC; color: var(--violet-dark); }
+.about-text p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.about-text p.signature, .about-text p.eyebrow { text-align: left; hyphens: none; }
+@media (max-width: 820px) {
+  .section { padding: 48px 0; }
+  .hero { padding: 40px 0 36px; }
+  .cards { gap: 14px; }
+  .card { padding: 24px; }
+  .num { font-size: 26px; margin-bottom: 8px; }
+  .cta-band { padding: 36px 0; }
+}
+
+/* ===== Draft B: editorial skin, sage accent ===== */
+:root { --yellow: #B8E0C8; --sage-dark: #2F5A3F; }
+body { font-family: 'Inter Tight', system-ui, sans-serif; background: #FBFAF7; }
+.section-soft { background: #F2F1EC; }
+h1, h2, h3, .logo { font-family: 'Inter Tight', sans-serif; font-weight: 700; }
+h1 { letter-spacing: -2.5px; }
+.serif { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--violet); letter-spacing: -0.5px; font-size: 1.12em; }
+.btn { border-radius: 40px; }
+.card { border-radius: 22px; }
+.nav { background: rgba(251,250,247,.95); }
+.tag-yellow { background: var(--yellow); color: var(--sage-dark); }
+.cta-band { background: var(--yellow); }
+.photo { border-style: solid; }
+.photo img { display: block; }
+.photo-hero img { object-position: 55% 40%; }
+.photo-about img { object-position: 50% 20%; }
+.photo-speaking img { object-position: 30% 50%; }
+.story-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; }
+.collage { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 120px; gap: 10px; grid-auto-flow: dense; }
+.collage figure { margin: 0; position: relative; overflow: hidden; border-radius: 16px; }
+.collage img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.collage figure:hover img { transform: scale(1.06); }
+.collage figcaption { position: absolute; left: 6px; bottom: 6px; background: rgba(255,255,255,.9); color: var(--black); font-size: 9.5px; font-weight: 500; padding: 2px 7px; border-radius: 20px; letter-spacing: .2px; }
+.c1 { grid-area: 1/1/3/2; } .c2 { grid-area: 1/2/3/3; } .c3 { grid-area: 1/3/2/4; } .c4 { grid-area: 1/4/2/5; } .c5 { grid-area: 2/3/4/4; } .c6 { grid-area: 2/4/4/5; } .c7 { grid-area: 3/1/4/2; } .c8 { grid-area: 3/2/4/3; }
+.c8 img { object-position: 60% 35%; } .c6 img { object-position: 50% 50%; }
+.c1 img { object-position: 30% 50%; } .c5 img { object-position: 50% 30%; } .c2 img { object-position: 50% 35%; }
+.c1 { border-radius: 999px 999px 16px 16px; }
+.timeline { list-style: none; border-left: 3px solid var(--yellow); padding-left: 22px; display: grid; gap: 18px; }
+.timeline b { display: block; color: var(--violet); font-size: 18px; }
+.timeline span { color: var(--grey); }
+@media (max-width: 820px) { .collage figure { grid-area: auto !important; } .c1,.c2,.c5,.c6 { grid-row: span 2 !important; } .story-grid { grid-template-columns: 1fr; gap: 32px; } .collage { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 110px; } }
+
+.about-grid p.eyebrow { color: var(--violet); }
+.collage figure.c9 { grid-column: 1 / -1 !important; }
+.collage figure.c9 img { object-position: 30% 42%; }
+</style>
 </head>
 <body>
 
@@ -33,17 +281,14 @@
       <div class="container hero-grid">
         <div>
           <p class="eyebrow">AI consultant and speaker</p>
-          <h1>Stop guessing where <mark>AI fits</mark> in your business.</h1>
+          <h1>Stop guessing where <em class="serif">AI fits</em> in your business.</h1>
           <p class="lead">I help entrepreneurs and small businesses get the most out of AI, <span class="violet">step by step.</span> We start with how you work today, then bring in AI where it makes a real difference.</p>
           <div class="actions">
             <a href="https://calendly.com/migrante-digital09/ai-starter-audit" target="_blank" rel="noopener" class="btn btn-primary">Book your AI Starter Audit</a>
-            <a href="#gift" class="link-underline">Get the free guide</a>
+            <a href="#gift" class="link-underline">Join the weekly newsletter</a>
           </div>
         </div>
-        <div class="photo photo-hero arch">
-          <!-- Replace with: <img src="images/hero.jpg" alt="Paola Montenegro smiling"> -->
-          <span>Your photo here<br><small>images/hero.jpg</small></span>
-        </div>
+        <div class="photo photo-hero arch"><img src="images/photo-02.jpg" alt="Paola giving a talk with data on screen" style="object-position:2% center"></div>
       </div>
     </section>
 
@@ -52,8 +297,8 @@
       <div class="container proof-grid">
         <div class="reveal"><strong><span class="count" data-to="10">0</span>+</strong><span>years leading technology projects</span></div>
         <div class="reveal"><strong><span class="count" data-to="40">0</span></strong><span>health centres connected in one project</span></div>
-        <div class="reveal"><strong>$<span class="count" data-to="300">0</span>K+</strong><span>technology grant project delivered</span></div>
-        <div class="reveal"><strong><span class="count" data-to="2">0</span></strong><span>countries: Colombia and Australia</span></div>
+        <div class="reveal"><strong>$<span class="count" data-to="300">0</span>K+</strong><span>budget in innovation projects</span></div>
+        <div class="reveal"><strong>2026</strong><span>recognised by the Embassy of Colombia in Australia</span></div>
       </div>
       <div class="ticker" aria-label="Tools I work with">
         <div class="ticker-track">
@@ -67,7 +312,7 @@
     <section class="section section-soft">
       <div class="container">
         <p class="eyebrow">Sound familiar?</p>
-        <h2>Why AI feels overwhelming <mark>(for now)</mark></h2>
+        <h2>Why AI feels overwhelming <em class="serif">(for now)</em></h2>
         <div class="cards cards-3">
           <div class="card reveal"><span class="num">01</span><h3>Too many tools, no clear start</h3><p>Every week there's a new app. You don't know which one is worth your time.</p></div>
           <div class="card reveal"><span class="num">02</span><h3>No time to learn it all</h3><p>You're running a business. Watching hours of tutorials isn't an option.</p></div>
@@ -84,12 +329,12 @@
           <h2>The AI Starter Audit</h2>
           <p class="lead">A focused session to find the 2–3 places where AI will save you the most time, and a clear plan to start.</p>
         </div>
-        <ul class="checklist">
-          <li>We review how your business works today</li>
-          <li>We find the repetitive tasks that steal your time</li>
-          <li>You get a simple, prioritised AI roadmap</li>
-          <li>You leave with tools you can start using this week</li>
-          <li><a href="https://calendly.com/migrante-digital09/ai-starter-audit" target="_blank" rel="noopener" class="btn btn-primary">Book your audit</a></li>
+        <ul class="checklist icons">
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></span>We review how your business works today</li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2"/><path d="M9.5 2.5h5"/></svg></span>We find the repetitive tasks that steal your time</li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/></svg></span>You get a simple, prioritised AI roadmap</li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l9-9"/><path d="M13 4l1.5 3L18 8.5 14.5 10 13 13l-1.5-3L8 8.5 11.5 7z"/><path d="M19 15v4M17 17h4"/></svg></span>You leave with tools you can start using this week</li>
+          <li class="cta-li"><a href="https://calendly.com/migrante-digital09/ai-starter-audit" target="_blank" rel="noopener" class="btn btn-primary">Book your audit</a></li>
         </ul>
       </div>
     </section>
@@ -107,6 +352,36 @@
       </div>
     </section>
 
+    <!-- ========== 5b. AI SOLUTIONS (built with Nodalyst) ========== -->
+    <section class="section section-soft" id="solutions">
+      <div class="container">
+        <p class="eyebrow">AI solutions</p>
+        <h2>Ready-to-use AI, <em class="serif">built for real businesses</em></h2>
+        <p class="lead">Tools I design and implement with my team at Nodalyst.ai, so your business can start using AI from day one.</p>
+        <div class="cards cards-3">
+          <article class="card solution reveal">
+            <span class="tag tag-violet">AI agent</span>
+            <h3>AI Customer Service Agent</h3>
+            <p>Answers your customers <mark>24/7</mark> on your website or WhatsApp, in your brand's voice, and passes the tricky questions to a human.</p>
+            <a href="https://calendly.com/migrante-digital09/ai-starter-audit" target="_blank" rel="noopener" class="link-underline">Find out how →</a>
+          </article>
+          <article class="card solution reveal">
+            <span class="tag tag-yellow">Mobile app</span>
+            <h3>InMobi App</h3>
+            <p>A real estate platform with a built-in AI assistant that answers property questions and guides buyers and renters. Currently in testing.</p>
+            <a href="https://calendly.com/migrante-digital09/ai-starter-audit" target="_blank" rel="noopener" class="link-underline">Find out how →</a>
+          </article>
+          <article class="card solution reveal">
+            <span class="tag tag-violet">Custom build</span>
+            <h3>Custom AI Development</h3>
+            <p>Need something <mark>unique?</mark> We design and build AI tools tailored to your business: automations, agents, integrations and apps.</p>
+            <a href="https://calendly.com/migrante-digital09/ai-starter-audit" target="_blank" rel="noopener" class="link-underline">Let's talk →</a>
+          </article>
+        </div>
+        <p class="nodalyst">Built with <a href="https://nodalyst.ai" target="_blank" rel="noopener">Nodalyst.ai →</a></p>
+      </div>
+    </section>
+
     <!-- ========== 6. CASE STUDIES ========== -->
     <section class="section">
       <div class="container">
@@ -114,11 +389,11 @@
         <h2>What better can look like</h2>
         <div class="cards cards-3">
           <article class="card case reveal">
-            <span class="tag">Public health · Colombia</span>
-            <h3>Connecting 40 health centres</h3>
-            <p><b>Problem:</b> health centres working with disconnected systems.</p>
-            <p><b>What I did:</b> co-led the connectivity and technology project for the municipal health network.</p>
-            <p><b>Result:</b> 40 centres connected and working on shared systems.</p>
+            <span class="tag">Innovation · Colombia</span>
+            <h3>Innovation projects with a $300K+ budget</h3>
+            <p><b>Problem:</b> no space for young people to learn with technology.</p>
+            <p><b>What I did:</b> led a $300K+ innovation project funded by MinCiencias, with a 5-person team.</p>
+            <p><b>Result:</b> the city's technology centre opened its first STEAM classroom.</p>
           </article>
           <article class="card case reveal">
             <span class="tag">Artisan brand · Australia</span>
@@ -128,37 +403,13 @@
             <p><b>Result:</b> one clear view of every client and order.</p>
           </article>
           <article class="card case reveal">
-            <span class="tag">Education · Colombia</span>
-            <h3>A first STEAM classroom</h3>
-            <p><b>Problem:</b> no space for young people to learn with technology.</p>
-            <p><b>What I did:</b> led a $300K+ grant project with a 5-person team.</p>
-            <p><b>Result:</b> the city's technology centre opened its first STEAM classroom.</p>
+            <span class="tag">Public sector · Colombia</span>
+            <h3>Public connectivity projects</h3>
+            <p><b>Problem:</b> public health centres working with disconnected systems.</p>
+            <p><b>What I did:</b> co-led the connectivity and technology project for the municipal health network.</p>
+            <p><b>Result:</b> 40 centres connected and working on shared systems.</p>
           </article>
         </div>
-      </div>
-    </section>
-
-    <!-- ========== 6b. AI SOLUTIONS (built with Nodalyst) ========== -->
-    <section class="section section-soft" id="solutions">
-      <div class="container">
-        <p class="eyebrow">AI solutions</p>
-        <h2>Ready-to-use AI, <mark>built for real businesses</mark></h2>
-        <p class="lead">Tools I design and implement with my team at Nodalyst.ai, so your business can start using AI from day one.</p>
-        <div class="cards cards-2">
-          <article class="card solution reveal">
-            <span class="tag">AI agent</span>
-            <h3>AI Customer Service Agent</h3>
-            <p>Answers your customers 24/7 on your website or WhatsApp, in your brand's voice, and passes the tricky questions to a human.</p>
-            <a href="#book" class="link-underline">Ask me about it</a>
-          </article>
-          <article class="card solution reveal">
-            <span class="tag">App</span>
-            <h3>InMobi App</h3>
-            <p>[Short description of InMobi App: who it's for and what it solves.]</p>
-            <a href="#book" class="link-underline">Ask me about it</a>
-          </article>
-        </div>
-        <p class="nodalyst">Built with <a href="https://nodalyst.ai" target="_blank" rel="noopener">Nodalyst.ai →</a></p>
       </div>
     </section>
 
@@ -167,7 +418,7 @@
       <div class="container speaking-grid">
         <div>
           <p class="eyebrow">Speaking</p>
-          <h2>Big ideas. <mark>Human conversations.</mark></h2>
+          <h2>Big ideas. <em class="serif">Human conversations.</em></h2>
           <p class="lead">Talks and workshops for entrepreneurs, teams and communities who want to understand AI without the jargon.</p>
           <ul class="talks">
             <li>AI, step by step: where small businesses should start</li>
@@ -176,20 +427,40 @@
           </ul>
           <a href="mailto:ing.paolamontenegro09@gmail.com?subject=Speaking%20enquiry" class="btn btn-outline">Book Paola for your event</a>
         </div>
-        <div class="photo photo-speaking arch-soft">
-          <!-- Replace with: <img src="images/speaking.jpg" alt="Paola at a conference"> -->
-          <span>Conference photo<br><small>images/speaking.jpg</small></span>
+        <div class="photo photo-speaking arch-soft"><img src="images/photo-01.jpg" alt="Paola presenting a strategy to a team"></div>
+      </div>
+    </section>
+
+    <!-- ========== MY STORY ========== -->
+    <section class="section section-soft" id="story">
+      <div class="container story-grid">
+        <div class="collage">
+          <figure class="c1 reveal"><img src="images/photo-03.jpg" alt="Paola in Chicamocha, Colombia"><figcaption>Home</figcaption></figure>
+          <figure class="c2 reveal"><img src="images/photo-04.jpg" alt="Paola holding a My Accent Is My Superpower sign"><figcaption>My accent, my superpower</figcaption></figure>
+          <figure class="c3 reveal"><img src="images/photo-05.jpg" alt="Paola volunteering with The Couch"><figcaption>Volunteering</figcaption></figure>
+          <figure class="c4 reveal"><img src="images/photo-06.jpg" alt="Paola at an AI community event"><figcaption>AI community</figcaption></figure>
+          <figure class="c5 reveal"><img src="images/photo-07.jpg" alt="Paola in her dance costume"><figcaption>My passion</figcaption></figure>
+          <figure class="c6 reveal"><img src="images/photo-08.jpg" alt="Paola with three women at a Melbourne creative event" style="object-position:32% 15%"><figcaption>Women in tech</figcaption></figure>
+          <figure class="c7 reveal"><img src="images/photo-09.jpg" alt="Paola at Melbourne Fashion Week"><figcaption>Just me</figcaption></figure>
+          <figure class="c8 reveal"><img src="images/photo-10.jpg" alt="Paola at the Catalysr Migrapreneurs program"><figcaption>Migrapreneurs</figcaption></figure><figure class="c9 reveal"><img src="images/photo-12.jpg" alt="Paola in Melbourne with the city skyline behind her"><figcaption>Melbourne</figcaption></figure>
+        </div>
+        <div>
+          <p class="eyebrow">My story</p>
+          <h2>From Colombia to <em class="serif">the world of AI</em></h2>
+          <ol class="timeline">
+            <li><b>2014</b><span>Started my first tech company in Colombia</span></li>
+            <li><b>2019</b><span>Led the city's first STEAM classroom</span></li>
+            <li><b>2023</b><span>Moved to Melbourne and started again</span></li>
+            <li><b>2026</b><span>Co-founded Nodalyst.ai and was recognised by the Embassy of Colombia</span></li>
+          </ol>
         </div>
       </div>
     </section>
 
     <!-- ========== 8. ABOUT ========== -->
     <section class="section" id="about">
-      <div class="container about-grid">
-        <div class="photo photo-about arch">
-          <!-- Replace with: <img src="images/about.jpg" alt="Paola working on her laptop"> -->
-          <span>Working photo<br><small>images/about.jpg</small></span>
-        </div>
+      <div class="container about-grid about-text">
+        <div class="photo photo-about arch"><img src="images/photo-11.jpg" alt="Paola receiving recognition from the Ambassador of Colombia"></div>
         <div>
           <p class="eyebrow">About</p>
           <h2>Hi, I'm Paola.</h2>
@@ -205,17 +476,18 @@
       </div>
     </section>
 
-    <!-- ========== 9. FREE GIFT ========== -->
+    <!-- ========== 9. NEWSLETTER + FREE GIFT ========== -->
     <section class="section section-soft" id="gift">
       <div class="container gift">
-        <p class="eyebrow">Free guide</p>
-        <h2>3 automations every small business can start <mark>this week</mark></h2>
-        <p class="lead">Simple, no-code ideas to save hours every week. Straight to your inbox.</p>
-        <!-- Temporary: opens an email. Replace with a Tally or MailerLite form link later -->
-        <form class="gift-form" action="mailto:ing.paolamontenegro09@gmail.com?subject=Send%20me%20the%20free%20guide" method="post" enctype="text/plain">
+        <p class="eyebrow">Weekly newsletter</p>
+        <h2>The AI news that matters, <em class="serif">every week</em></h2>
+        <p class="lead">Every week I share the latest in AI, explained simply, with practical ideas you can use in your business. Subscribe and get my free guide: <b>3 automations every small business can start this week.</b></p>
+        <!-- Replace action="#" with your MailerLite form link -->
+        <form class="gift-form" action="mailto:ing.paolamontenegro09@gmail.com?subject=Send%20me%20the%203%20automations%20guide" method="post" enctype="text/plain">
           <input type="email" name="email" placeholder="you@yourbusiness.com" required aria-label="Your email">
-          <button type="submit" class="btn btn-primary">Send me the guide</button>
+          <button type="submit" class="btn btn-primary">Subscribe for free</button>
         </form>
+        <p class="small-note">One email a week. No spam. Unsubscribe anytime.</p>
       </div>
     </section>
 
@@ -249,12 +521,35 @@
       <span>© 2026 Paola Montenegro</span>
       <div>
         <a href="https://www.linkedin.com/in/paolamontenegro-s" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.instagram.com/pao_montenegroo" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.instagram.com/pao_montenegroo/" target="_blank" rel="noopener">Instagram</a>
         <a href="mailto:ing.paolamontenegro09@gmail.com">Email</a>
       </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script>// Fade-in sections and count up the numbers when they appear on screen
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('visible');
+    entry.target.querySelectorAll('.count').forEach(countUp);
+    observer.unobserve(entry.target);
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+function countUp(el) {
+  const target = Number(el.dataset.to);
+  const duration = 1400;
+  const start = performance.now();
+  function tick(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - progress, 3)));
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+</script>
 </body>
 </html>
