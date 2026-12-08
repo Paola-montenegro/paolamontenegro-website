@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Paola Montenegro | AI, step by step</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+
   <meta name="description" content="I help entrepreneurs and small businesses get the most out of AI, step by step. AI consultant and speaker.">
   <link rel="stylesheet" href="fonts/fonts.css">
   <style>/* ===== Brand colours ===== */
@@ -58,6 +61,11 @@ mark { background: var(--yellow); color: var(--black); padding: 0 6px; }
 .nav { position: sticky; top: 0; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); z-index: 10; }
 .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
 .logo { font-weight: 700; font-size: 18px; }
+.logo { display: flex; align-items: center; }
+.logo img { height: 44px; width: auto; display: block; }
+.footer-brand { display: inline-flex; align-items: center; gap: 14px; }
+.footer-brand img { height: 28px; width: auto; }
+@media (max-width: 640px) { .logo img { height: 36px; } }
 .nav-links { display: flex; align-items: center; gap: 26px; font-size: 15px; }
 
 /* ===== Sections ===== */
@@ -282,7 +290,7 @@ h1 { letter-spacing: -2.5px; }
   <!-- ========== NAVIGATION ========== -->
   <header class="nav">
     <div class="container nav-inner">
-      <a href="#top" class="logo">Paola Montenegro</a>
+      <a href="#top" class="logo" aria-label="Paola Montenegro, home"><img src="images/brand/logo.png" alt="Paola Montenegro" width="193" height="44"></a>
       <nav class="nav-links">
         <a href="#service">Services</a>
         <a href="#solutions">AI solutions</a>
@@ -559,7 +567,7 @@ h1 { letter-spacing: -2.5px; }
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© 2026 Paola Montenegro</span>
+      <span class="footer-brand"><img src="images/brand/logo.png" alt="Paola Montenegro" width="123" height="28"><span>© 2026</span></span>
       <div>
         <a href="https://www.linkedin.com/in/paolamontenegro-s" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://www.instagram.com/pao_montenegroo/" target="_blank" rel="noopener">Instagram</a>
